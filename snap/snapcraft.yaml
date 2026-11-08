@@ -110,10 +110,6 @@ parts:
       - zlib1g-dev
       - libffi-dev
       - libgmp-dev
-    stage-packages:
-      - libyaml-0-2
-      - libffi8
-      - libgmp10
     override-build: |
       ./configure --prefix=/ruby --enable-shared --enable-load-relative \
         --disable-install-doc --disable-install-rdoc
