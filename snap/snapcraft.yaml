@@ -123,7 +123,6 @@ parts:
       - ruby/lib
       - -ruby/lib/pkgconfig
       - -ruby/lib/*.a
-      - usr/lib
       - share/doc/ruby
 
   sure:
