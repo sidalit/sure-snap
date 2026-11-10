@@ -92,10 +92,12 @@ apps:
       - network-bind
   psql:
     command: bin/sure-psql
-    plugs: [network]
+    plugs:
+      - network
   pg-dump:
     command: bin/sure-pg-dump
-    plugs: [network]
+    plugs:
+      - network
 
 parts:
   # The Gemfile requires the exact Ruby from .ruby-version; core26 ships 3.3.
