@@ -151,6 +151,18 @@ parts:
       - BUNDLE_PATH: vendor/bundle
     override-build: |
       export PATH="$CRAFT_STAGE/ruby/bin:$PATH"
+      ruby=$(ruby -e 'print RUBY_VERSION')
+      if [ "$(cat .ruby-version)" != "$ruby" ]; then
+        echo "Upstream wants Ruby $(cat .ruby-version); the ruby part builds $ruby." >&2
+        case "$SNAPCRAFT_PROJECT_VERSION" in
+          git-*)
+            echo "$ruby" > .ruby-version
+            locked=$(ruby -e 'print "ruby #{RUBY_VERSION}p#{RUBY_PATCHLEVEL}"')
+            sed -i "/^RUBY VERSION\$/{n;s/.*/   $locked/}" Gemfile.lock
+            ;;
+          *) exit 1 ;;
+        esac
+      fi
       bundle config set --local deployment true
       bundle config set --local without development:test
       bundle config set --local path vendor/bundle
