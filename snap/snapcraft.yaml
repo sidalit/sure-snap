@@ -137,6 +137,7 @@ parts:
       - build-essential
       - git
       - libpq-dev
+      - libvips42t64
       - libyaml-dev
       - pkg-config
     stage-packages:
